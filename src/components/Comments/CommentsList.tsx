@@ -1,32 +1,24 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { CommentProps } from "./Comment";
 import { Comment, CommentBody, CommentFooter, CommentHeader, CommentLikes, CommentStarDesc, CommentUserDetail, CommentUserImage } from "../CommentCom/Comment";
 import { Separator } from "../ui/separator";
 import TimePassedComponent from "../Time/TimePassedComponent";
 // import Comment from "./Comment";
 
-const CommentsList = ({ comments }: { comments: CommentProps[] }) => {
-  const [visibleCount, setVisibleCount] = useState(4);
+const CommentsList = ({ comments , totalCount , onShowMore }: { comments: CommentProps[] , totalCount : number , onShowMore : ()=> void }) => {
   const bottomRef = useRef<HTMLButtonElement>(null)
 
-  const handleShowMore = () => {
-    setVisibleCount((prev) => Math.min(prev + 4, comments.length));
-
-    const bottom = bottomRef.current;
-    if(bottom)
-      bottom.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    // list.scrollTo({
-    //   top: list.clientHeight,
-    //   behavior: "smooth",
-    // });
-  };
-  const visibleComments = comments.slice(0, visibleCount);
+const handleShowMore = useCallback(()=>{
+  if(onShowMore){
+    onShowMore()
+  }
+},[onShowMore])
 
   useEffect(()=>{
      const bottom = bottomRef.current;
     if(bottom)
       bottom.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  },[visibleComments.length])
+  },[comments.length])
 
 
   return (
@@ -34,7 +26,7 @@ const CommentsList = ({ comments }: { comments: CommentProps[] }) => {
       className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 py-5 overflow-hidden"
     >
       {comments.length > 0
-        ? visibleComments.map((item) => {
+        ? comments.map((item) => {
             return <Comment key={item.id}>
               <CommentHeader>
                 <CommentUserDetail>
@@ -54,7 +46,7 @@ const CommentsList = ({ comments }: { comments: CommentProps[] }) => {
             </Comment>
           })
         : "هنوز نظری ثبت نشده است."}
-        <div className={`col-span-full flex items-center justify-center overflow-hidden ${visibleCount === comments.length && 'h-0' }`}>
+        <div className={`col-span-full flex items-center justify-center overflow-hidden ${totalCount === comments.length && 'h-0' }`}>
           <button
             onClick={handleShowMore}
             className="text-blue-500 hover:underline"
