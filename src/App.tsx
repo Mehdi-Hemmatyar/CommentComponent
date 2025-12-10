@@ -1,9 +1,6 @@
 import "./App.css";
-import Comment from "./components/Comments/Comment";
-import CommentOverview from "./components/Comments/CommentOverview";
-import CommentsList from "./components/Comments/CommentsList";
 import type { CommentProps } from "./components/Comments/Comment";
-import { useState } from "react";
+import AvatarProvider from "./components/Avatars/AvatarProvider";
 
 const mockComments: CommentProps[] = [
   {
@@ -169,28 +166,11 @@ const mockComments: CommentProps[] = [
 ];
 
 function App() {
-  const [visibleCount, setVisibleCount] = useState(4);
 
-  const handleShowMore = () => {
-    setVisibleCount((prev) => Math.min(prev + 4, mockComments.length));
-  };
-
-   const visibleComments = mockComments.slice(0, visibleCount);
 
   return (
     <div dir="rtl">
-      <CommentOverview
-        averagePoint={4.6}
-        lowPointPercentage={10}
-        topPointPercentage={80}
-        mediumPointPercentage={10}
-        totalPoints={1000}
-      />
-      <CommentsList
-        totalCount={mockComments.length}
-        onShowMore={handleShowMore}
-        comments={visibleComments}
-      />
+      <AvatarProvider />
     </div>
   );
 }

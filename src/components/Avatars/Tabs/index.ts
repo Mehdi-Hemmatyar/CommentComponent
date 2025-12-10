@@ -1,0 +1,6 @@
+export * from './AvatarAccessoryTab'
+export * from './AvatarBackgroundTab'
+export * from './AvatarBodyColorTab'
+export * from './AvatarClothesTab'
+export * from './AvatarFacePartTab'
+export * from './AvatarHairTab'
